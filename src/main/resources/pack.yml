@@ -1,0 +1,43 @@
+# Kinemote · resource pack mode
+# Only used when the drawing mode is "resource pack" (/kinemote mode).
+#
+# How the pack reaches the players:
+#   auto        Nexo, ItemsAdder or Oraxen if one is installed; otherwise LobFile if a key is set below; otherwise self-host.
+#   nexo        Copied to plugins/Nexo/pack/external_packs; Nexo sends it.
+#   itemsadder  Copied to plugins/ItemsAdder/contents/kinemote; ItemsAdder sends it (runs /iazip).
+#   oraxen      Copied to plugins/Oraxen/pack/assets; Oraxen sends it.
+#   folder      Only copies the assets to the folder below (relative to plugins/), for any other pack plugin.
+#   lobfile     Uploaded to lobfile.com with your API key; Kinemote sends it.
+#   self-host   Kinemote serves it from its own small web server on the port below; Kinemote sends it.
+#   url         You upload plugins/Kinemote/pack/Kinemote.zip to any host and put the direct link below; Kinemote sends it.
+delivery: auto
+
+# Players must accept the pack to stay on the server.
+required: false
+# Message shown in the download screen (MiniMessage). Empty: the game's own text.
+prompt: ""
+
+lobfile:
+  # LobFile > Dashboard > Account Info. Turn on "Continuous Uploading" in General Settings so the pack can be uploaded again.
+  api-key: ""
+
+self-host:
+  port: 8164
+  # The address players use to join (domain or IP). The port above must be open to them.
+  public-address: ""
+
+url: ""
+
+folder: ""
+
+# Hide the player's own head in the free F5 view (show / hide).
+own-head: hide
+
+# Resource pack mode, Minecraft 1.21.5 only. The pack carries a small vertex shader that keeps the pieces of a limb from flickering
+# where they touch, so every piece can keep the same width. It travels inside the zip Kinemote builds (Nexo, LobFile, self-host and url
+# delivery); a player running shader packs (Iris, OptiFine) does without it, and other versions ignore it. false: no shader, and the
+# pieces are a hair narrower one after another instead, as in heads mode.
+depth-shader: true
+
+# Test only: tints the pieces red to prove the depth shader is running on the client.
+depth-shader-debug: false

@@ -1,0 +1,47 @@
+name: Kinemote
+version: '${version}'
+main: com.suebern.kinemote.Kinemote
+loader: com.suebern.kinemote.KinemoteLoader
+api-version: '1.21'
+author: suebern
+description: Open-source player body emotes for Paper and Folia with Emotecraft support and automatic resource pack delivery
+folia-supported: true
+dependencies:
+  server:
+    SkinsRestorer:
+      load: BEFORE
+      required: false
+    Nexo:
+      load: OMIT
+      required: false
+    ItemsAdder:
+      load: OMIT
+      required: false
+    Oraxen:
+      load: OMIT
+      required: false
+    LuckPerms:
+      load: OMIT
+      required: false
+    WorldGuard:
+      load: OMIT
+      required: false
+permissions:
+  kinemote.admin:
+    default: op
+    description: Manage emotes, packs and access (give, revoke, inspect, play, reload)
+  kinemote.bypass.cooldown:
+    default: op
+    description: Ignore the cooldown of every emote
+  kinemote.use.*:
+    default: false
+    description: Use every emote that is opened with permissions
+  kinemote.use.<id>:
+    default: false
+    description: Use one emote (replace <id> with the emote id)
+  kinemote.category.*:
+    default: false
+    description: Own every pack that is opened with permissions
+  kinemote.category.<id>:
+    default: false
+    description: Own one pack (replace <id> with the pack id)
