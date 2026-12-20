@@ -1,5 +1,10 @@
 # Kinemote Core
 
+[![Build](https://github.com/suebern21/kinemote-core/actions/workflows/build.yml/badge.svg)](https://github.com/suebern21/kinemote-core/actions/workflows/build.yml)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Java 21](https://img.shields.io/badge/Java-21-orange.svg)](https://adoptium.net/)
+[![Paper & Folia 1.21.5](https://img.shields.io/badge/Paper%20%26%20Folia-1.21.5-green.svg)](https://papermc.io/)
+
 **Open-source player body emote engine for Paper 1.21.5 and Folia**, written in Java 21.
 
 Kinemote Core plays standard **Emotecraft (`.json`)** player animations using **packet-only `ItemDisplay` rigs** — zero world entities are spawned, zero client mods are required, and every tick update is dispatched in a single `ClientboundBundlePacket` per viewer for synchronized interpolation.
@@ -62,6 +67,16 @@ The compiled plugin JAR is written to:
 
 ```text
 build/libs/Kinemote.jar
+```
+
+### Running Tests
+
+Unit tests cover the Emotecraft `.json` parser (`EmoteData`), easing curves (`EmoteEase`), and rig/pose transformations (`Rig` & `Pose`):
+
+```bash
+./gradlew test
+# Windows:
+.\gradlew.bat test
 ```
 
 ---
