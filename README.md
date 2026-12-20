@@ -118,7 +118,7 @@ Unit tests cover the Emotecraft `.json` parser (`EmoteData`), easing curves (`Em
 
 ## Developer API
 
-All public API classes live in `com.suebern.kinemote.emote.api`.
+All public API classes live in `com.suebern.kinemote.emote.api`. See the full [Developer API Guide (docs/API.md)](docs/API.md) for Folia threading rules, method reference, and event listener examples.
 
 ```java
 import com.suebern.kinemote.emote.api.EmoteApi;
