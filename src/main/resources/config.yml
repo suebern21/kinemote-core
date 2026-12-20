@@ -1,3 +1,7 @@
 language: en
+# Renderer mode:
+#   pack   Full resource-pack renderer with per-pixel skins, elbow/knee bends, armor baking, and optional 1.21.5 depth shader (recommended).
+#   basic  Experimental zero-resource-pack fallback using the player's head and plain blocks (rigid limbs, no elbow/knee bends).
+renderer: pack
 command-aliases: []
 menu-aliases: []

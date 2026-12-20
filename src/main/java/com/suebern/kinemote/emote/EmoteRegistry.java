@@ -11,6 +11,7 @@ import com.suebern.kinemote.render.BodyHider;
 import com.suebern.kinemote.render.DisplayRig;
 import com.suebern.kinemote.sched.Sched;
 import com.suebern.kinemote.skin.ArmorLook;
+import com.suebern.kinemote.skin.BasicNoPackFigures;
 import com.suebern.kinemote.skin.FigureSource;
 import com.suebern.kinemote.skin.PackFigures;
 import com.suebern.kinemote.pack.PackDelivery;
@@ -65,7 +66,7 @@ public final class EmoteRegistry implements Listener {
         if (instance != null) return;
         instance = new EmoteRegistry(plugin);
         plugin.getServer().getPluginManager().registerEvents(instance, plugin);
-        instance.startPackMode();
+        instance.startRenderer();
         instance.audience = new Audience(plugin);
         instance.audience.start();
         instance.hider = new BodyHider(plugin, instance.audience);
@@ -87,7 +88,16 @@ public final class EmoteRegistry implements Listener {
     private @Nullable FigureSource heads;
     private @Nullable PackDelivery delivery;
 
-    private void startPackMode() {
+    private volatile boolean basicNoPack;
+
+    private void startRenderer() {
+        var mode = plugin.getConfig().getString("renderer", "pack").trim().toLowerCase(Locale.ROOT);
+        if ("basic".equals(mode) || "nopack".equals(mode) || "no-pack".equals(mode)) {
+            basicNoPack = true;
+            heads = new BasicNoPackFigures(plugin, true);
+            return;
+        }
+        basicNoPack = false;
         delivery = new PackDelivery(plugin);
         delivery.enable();
         var own = org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(new java.io.File(plugin.getDataFolder(), "pack.yml"))
@@ -338,7 +348,7 @@ public final class EmoteRegistry implements Listener {
             stop(player, EmoteEndReason.REPLACED);
         }
         var s = merge(options.standalone() ? EmoteSettings.builtIn() : settings.of(emoteId), options);
-        boolean bends = options.bends() == null || options.bends();
+        boolean bends = !basicNoPack && (options.bends() == null || options.bends());
         var run = new EmoteRun(entry.data(), s.loop(), bends, false);
         if (!run.hasMovement()) return Lang.tr("The emote {0} has no movement.", id);
         var start = new EmoteStartEvent(player, emoteId, source);

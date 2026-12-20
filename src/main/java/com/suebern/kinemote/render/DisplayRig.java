@@ -262,7 +262,15 @@ public final class DisplayRig {
     // ---- Looks --------------------------------------------------------------------------------------------------------
 
     public void dress(@NotNull RigSet set, @Nullable Player headPlayer) {
-        redress(set, null);
+        ItemStack skullItem = null;
+        if (headPlayer != null && set.pack().isEmpty() && !set.blocks().isEmpty()) {
+            skullItem = new ItemStack(Material.PLAYER_HEAD);
+            if (skullItem.getItemMeta() instanceof org.bukkit.inventory.meta.SkullMeta meta) {
+                meta.setPlayerProfile(headPlayer.getPlayerProfile());
+                skullItem.setItemMeta(meta);
+            }
+        }
+        redress(set, skullItem);
     }
 
     public void redress(@NotNull RigSet set, @Nullable ItemStack headStack) {
@@ -284,6 +292,20 @@ public final class DisplayRig {
                     packCenter[i] = packed.center();
                     skull[i] = false;
                     parts[i].api.setItemStack(packed.item().clone());
+                } else if (!set.blocks().isEmpty()) {
+                    // Experimental basic no-pack fallback: native player head + rigid blocks (no joints).
+                    packCenter[i] = null;
+                    if (piece.kind() == Rig.Kind.HEAD) {
+                        skull[i] = true;
+                        parts[i].api.setItemStack(headItem != null ? headItem.clone() : new ItemStack(Material.PLAYER_HEAD));
+                    } else if (piece.kind() == Rig.Kind.LIMB) {
+                        skull[i] = false;
+                        var mat = set.blocks().get(piece.key());
+                        parts[i].api.setItemStack(mat != null ? new ItemStack(mat) : null);
+                    } else {
+                        skull[i] = false;
+                        parts[i].api.setItemStack(null);
+                    }
                 } else {
                     packCenter[i] = null;
                     skull[i] = false;
