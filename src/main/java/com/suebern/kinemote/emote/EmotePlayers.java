@@ -210,7 +210,7 @@ public final class EmotePlayers implements Listener {
         if (rules.blockCombat() && System.currentTimeMillis() - combat.getOrDefault(player.getUniqueId(), 0L) < COMBAT_MILLIS) {
             return Lang.tr("You cannot do that emote in the middle of a fight.");
         }
-        if (rules.blockAir() && !player.isOnGround() && !player.isInWater()) return Lang.tr("You cannot do that emote in the air.");
+        if (rules.blockAir() && !((org.bukkit.entity.Entity) player).isOnGround() && !player.isInWater()) return Lang.tr("You cannot do that emote in the air.");
         if (rules.blockWater() && (player.isInWater() || player.isSwimming())) return Lang.tr("You cannot do that emote in the water.");
         if (rules.blockMounted() && player.isInsideVehicle()) return Lang.tr("You cannot do that emote while mounted.");
         if (rules.cooldown() > 0 && !player.hasPermission("kinemote.bypass.cooldown")) {
