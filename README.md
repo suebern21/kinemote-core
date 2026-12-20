@@ -18,9 +18,7 @@ Kinemote Core plays standard **Emotecraft (`.json`)** player animations using **
 - **Packet-Only `ItemDisplay` Rigging:** Renders articulated player limbs (with elbow/knee bends and slim/wide skin variants) exclusively via network packets (`Wire` + `DisplayRig`). No real entities are added to or saved in the world.
 - **Emotecraft `.json` Compatibility:** Drop standard Emotecraft animation files into `plugins/Kinemote/emotes/` — supports easing curves, loops, limb bends, and head/body gaze tracking.
 - **Native Folia & Paper 1.21.5 Support:** Every task, viewer update, and API call runs through a region-safe scheduler (`Sched`) compatible with both Paper and Folia.
-- **Automatic Resource Pack Pipeline:** Builds per-pixel limb models using `dynamicuv` (MIT), bakes worn vanilla and custom armor onto the player's skin, optionally bundles a 1.21.5 depth shader (`entity.vsh`) to prevent limb z-fighting, and delivers the pack automatically via:
-  - **Nexo**, **ItemsAdder**, or **Oraxen**
-  - **LobFile** upload, **built-in HTTP self-host**, custom **URL**, or local **folder**
+- **Automated Resource Pack Pipeline (Default) + Basic No-Pack Fallback:** Builds per-pixel limb models using `dynamicuv` (MIT), bakes worn vanilla and custom armor onto the player's skin, optionally bundles a 1.21.5 depth shader (`entity.vsh`) to prevent limb z-fighting, and delivers the pack automatically via Nexo, ItemsAdder, Oraxen, LobFile, built-in HTTP self-host, URL, or folder. For quick local testing without a resource pack, an experimental `renderer: basic` mode is also available in `config.yml` (uses the player's native head + plain rigid blocks, without elbow/knee bends).
 - **Server-Ready Management:** In-game player & admin GUIs, categories, permissions, cooldowns, WorldGuard zone support, SQLite / remote database storage, multi-language (`en` / `es`), and SkinsRestorer integration.
 - **Public Developer API:** Trigger emotes, register emotes dynamically from JSON, listen to lifecycle events, and integrate seamlessly with other plugins.
 
@@ -169,6 +167,12 @@ src/main/java/com/suebern/kinemote/
 ├── skin/           # Skin sheet downloader, SkinsRestorer hook, armor baking, PackFigures
 └── storage/        # SQLite & remote database persistence (HikariCP)
 ```
+
+---
+
+## Roadmap
+
+See [docs/ROADMAP.md](docs/ROADMAP.md) for upcoming engine milestones, including the planned **LuckPerms-style Web Editor** session workflow (`/kinemote editor` → browser editor → `/kinemote apply <code>`).
 
 ---
 
