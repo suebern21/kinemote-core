@@ -21,6 +21,10 @@ dependencies {
     implementation("io.github.toxicity188:dynamicuv:1.2.2") { isTransitive = false }
     compileOnly("it.unimi.dsi:fastutil:8.5.18")
     compileOnly("io.netty:netty-transport:4.1.118.Final")
+
+    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation("io.papermc.paper:paper-api:1.21.5-R0.1-SNAPSHOT")
 }
 
 java {
@@ -35,6 +39,10 @@ tasks.withType<JavaCompile> {
 
 tasks.processResources {
     filesMatching("paper-plugin.yml") { expand("version" to project.version) }
+}
+
+tasks.test {
+    useJUnitPlatform()
 }
 
 tasks.jar {
