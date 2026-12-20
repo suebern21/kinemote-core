@@ -20,13 +20,13 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Make Gradle wrapper executable
-        run: chmod +x gradlew
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Build with Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          arguments: build --no-daemon
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
 
       - name: Upload compiled JAR
         uses: actions/upload-artifact@v4
